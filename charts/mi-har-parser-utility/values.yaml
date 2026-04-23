@@ -1,0 +1,12 @@
+java:
+  applicationPort: 8000
+  image: 'hmctspublic.azurecr.io/mi/har-parser-utility:latest'
+  ingressHost: mi-har-parser-utility-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
+  aadIdentityName: mi
+#  Uncomment once the vault containing the app insights key has been set up
+#  keyVaults:
+#    mi:
+#      secrets:
+#        - name: AppInsightsInstrumentationKey
+#          alias: azure.application-insights.instrumentation-key
+  environment:
