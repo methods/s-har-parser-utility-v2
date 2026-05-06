@@ -13,7 +13,7 @@ plugins {
 }
 
 application {
-  mainClass = 'uk.gov.hmcts.reform.demo.Application'
+  mainClass = 'uk.gov.hmcts.reform.harparser.Application'
   group = 'uk.gov.hmcts.reform'
   version = '0.0.1'
 }
@@ -102,8 +102,8 @@ tasks.check.dependsOn(integration)
 
 sonarqube {
   properties {
-    property "sonar.projectName", "Reform :: spring-boot-template"
-    property "sonar.projectKey", "uk.gov.hmcts.reform:spring-boot-template"
+    property "sonar.projectName", "Reform :: mi-har-parser-utility"
+    property "sonar.projectKey", "uk.gov.hmcts.reform:mi-har-parser-utility"
   }
 }
 
@@ -140,11 +140,10 @@ ext {
 ext['snakeyaml.version'] = '2.0'
 
 dependencies {
-  implementation group: 'org.springframework.boot', name: 'spring-boot-starter-web'
-  implementation group: 'org.springframework.boot', name: 'spring-boot-starter-actuator'
+  implementation group: 'org.springframework.boot', name: 'spring-boot-starter'
+  implementation 'info.picocli:picocli-spring-boot-starter:4.7.5'
   implementation group: 'org.springframework.boot', name: 'spring-boot-starter-aop'
   implementation group: 'org.springframework.boot', name: 'spring-boot-starter-json'
-  implementation group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui', version: '2.8.14'
 
   implementation group: 'com.github.hmcts.java-logging', name: 'logging', version: '6.1.9'
 
@@ -158,7 +157,7 @@ dependencies {
 }
 
 bootJar {
-  archiveFileName = "spring-boot-template.jar"
+  archiveFileName = "mi-har-parser-utility.jar"
 
   manifest {
     attributes('Implementation-Version': project.version.toString())
