@@ -8,7 +8,6 @@ import picocli.CommandLine.Option;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.List;
 
 @Component
 @Command(
@@ -50,20 +49,20 @@ public final class HarParserCommand implements CommandLineRunner, Runnable {
         System.out.println("Input File Selected: " + inputFile.getAbsolutePath());
         System.out.println("Output Destination: " + outputFile.getAbsolutePath());
 
-        // VALIDATION
+        // 1. VALIDATION
         if (!inputFile.exists() || inputFile.length() == 0) {
             System.err.println("ERROR: Target file is missing or empty at: " + inputFile.getAbsolutePath());
             System.exit(1);
         }
 
+        // 2. EXECUTION
         try {
-            List<HarEntry> entries = harParserService.parsePostRequests(inputFile, urlFilter);
-            System.out.println("SUCCESS: Extracted " + entries.size() + " POST requests.");
+            harParserService.parsePostRequests(inputFile, outputFile, urlFilter);
 
-            // TODO Milestone 3: Pass 'entries' to a PostmanGenerator service
+            System.out.println("SUCCESS: Conversion complete. Collection saved to: " + outputFile.getAbsolutePath());
 
         } catch (IOException e) {
-            System.err.println("FATAL: Failed to read HAR file: " + e.getMessage());
+            System.err.println("FATAL: Failed to read or write file: " + e.getMessage());
             System.exit(1);
         }
 

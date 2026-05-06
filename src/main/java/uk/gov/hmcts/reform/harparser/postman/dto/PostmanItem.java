@@ -1,4 +1,4 @@
-package uk.gov.hmcts.reform.harparser.postman;
+package uk.gov.hmcts.reform.harparser.postman.dto;
 
 
 public record PostmanItem (
